@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ovos-media-provider-my-radio"
 version = "0.1.0a1"
-description = "OpenVoiceOS media provider: \"play the radio\" with no station named plays your radio – the station played last on the device, or the one chosen in the control panel"
+description = "\"Play the radio\" with no station named plays your radio – the last one played here, or the one you choose. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "emkay-voice"}]
@@ -34,6 +34,7 @@ test = ["pytest"]
 Homepage = "https://github.com/emkay-voice/ovos-media-provider-my-radio"
 Issues = "https://github.com/emkay-voice/ovos-media-provider-my-radio/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-media-provider-my-radio/main/icon.png"
 
 [project.entry-points."opm.media.provider"]
 my-radio = "ovos_media_provider_my_radio:MyRadioProvider"

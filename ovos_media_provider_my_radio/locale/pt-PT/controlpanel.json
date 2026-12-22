@@ -1,0 +1,17 @@
+{
+ "myr.title": "A minha rádio",
+ "myr.heading": "Quando dizes apenas \"põe a rádio\"",
+ "myr.intro": "Se disseres \"põe a rádio\" sem nomear uma estação, põe a tua rádio: a última estação que tocou aqui, ou a que escolheres abaixo. Se nomeares uma estação (\"põe a Antena 1\"), põe essa.",
+ "myr.plays": "\"Põe a rádio\" põe",
+ "myr.plays.none": "Nenhuma ainda: põe uma estação uma vez ou escolhe uma abaixo",
+ "myr.last": "A última que tocou aqui",
+ "myr.last.none": "Nenhuma ainda",
+ "myr.forget": "Esquecer a última que tocou",
+ "myr.forget.done": "Esquecida.",
+ "myr.settings": "Definições",
+ "myr.choice": "\"Põe a rádio\" põe",
+ "myr.choice.last": "A última estação que tocou aqui",
+ "myr.choice.station": "Sempre a estação abaixo",
+ "myr.station": "Estação",
+ "myr.station.hint": "Um nome (p. ex. Antena 1), que é procurado, ou o endereço de uma stream. Também é usado antes de ter tocado alguma coisa."
+}

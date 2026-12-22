@@ -1,0 +1,17 @@
+{
+ "myr.title": "Meu rádio",
+ "myr.heading": "Quando você só diz \"toca rádio\"",
+ "myr.intro": "Se você disser \"toca rádio\" sem nomear uma estação, ele toca o seu rádio: a última estação que tocou aqui, ou a que você escolher abaixo. Se você nomear uma estação (\"toca a Rádio Globo\"), ele toca essa.",
+ "myr.plays": "\"Toca rádio\" toca",
+ "myr.plays.none": "Nenhuma ainda: toque uma estação uma vez ou escolha uma abaixo",
+ "myr.last": "A última que tocou aqui",
+ "myr.last.none": "Nenhuma ainda",
+ "myr.forget": "Esquecer a última que tocou",
+ "myr.forget.done": "Esquecida.",
+ "myr.settings": "Configurações",
+ "myr.choice": "\"Toca rádio\" toca",
+ "myr.choice.last": "A última estação que tocou aqui",
+ "myr.choice.station": "Sempre a estação abaixo",
+ "myr.station": "Estação",
+ "myr.station.hint": "Um nome (ex.: Rádio Globo), que é procurado, ou o endereço de um stream. Também é usado antes de algo ter tocado."
+}

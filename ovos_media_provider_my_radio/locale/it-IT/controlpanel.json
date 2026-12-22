@@ -1,0 +1,17 @@
+{
+ "myr.title": "La mia radio",
+ "myr.heading": "Quando dici solo \"metti la radio\"",
+ "myr.intro": "Se dici \"metti la radio\" senza nominare una stazione, mette la tua radio: l'ultima stazione ascoltata qui, o quella che scegli qui sotto. Se nomini una stazione (\"metti Radio Rai 1\"), mette quella.",
+ "myr.plays": "\"Metti la radio\" mette",
+ "myr.plays.none": "Nessuna per ora: metti una stazione una volta o scegline una qui sotto",
+ "myr.last": "Ascoltata qui per ultima",
+ "myr.last.none": "Nessuna per ora",
+ "myr.forget": "Dimentica l'ultima ascoltata",
+ "myr.forget.done": "Dimenticata.",
+ "myr.settings": "Impostazioni",
+ "myr.choice": "\"Metti la radio\" mette",
+ "myr.choice.last": "L'ultima stazione ascoltata qui",
+ "myr.choice.station": "Sempre la stazione qui sotto",
+ "myr.station": "Stazione",
+ "myr.station.hint": "Un nome (ad es. Radio Rai 1), che viene cercato, o l'indirizzo di uno stream. Usato anche prima che sia stato ascoltato qualcosa."
+}

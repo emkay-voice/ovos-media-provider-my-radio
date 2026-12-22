@@ -1,0 +1,17 @@
+{
+ "myr.title": "A miña radio",
+ "myr.heading": "Cando só dis \"pon a radio\"",
+ "myr.intro": "Se dis \"pon a radio\" sen nomear unha emisora, pon a túa radio: a última emisora que soou aquí, ou a que escollas abaixo. Se nomeas unha emisora (\"pon Radio Galega\"), pon esa.",
+ "myr.plays": "\"Pon a radio\" pon",
+ "myr.plays.none": "Ningunha aínda: pon unha emisora unha vez ou escolle unha abaixo",
+ "myr.last": "A última que soou aquí",
+ "myr.last.none": "Ningunha aínda",
+ "myr.forget": "Esquecer a última que soou",
+ "myr.forget.done": "Esquecida.",
+ "myr.settings": "Axustes",
+ "myr.choice": "\"Pon a radio\" pon",
+ "myr.choice.last": "A última emisora que soou aquí",
+ "myr.choice.station": "Sempre a emisora de abaixo",
+ "myr.station": "Emisora",
+ "myr.station.hint": "Un nome (p. ex. Radio Galega), que se busca, ou o enderezo dun fluxo. Tamén se usa antes de que soase nada."
+}

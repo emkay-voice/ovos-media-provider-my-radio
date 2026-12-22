@@ -1,0 +1,17 @@
+{
+ "myr.title": "Mi radio",
+ "myr.heading": "Cuando solo dices \"pon la radio\"",
+ "myr.intro": "Si dices \"pon la radio\" sin nombrar una emisora, pone tu radio: la última emisora que sonó aquí, o la que elijas abajo. Si nombras una emisora (\"pon Radio Nacional\"), pone esa.",
+ "myr.plays": "\"Pon la radio\" pone",
+ "myr.plays.none": "Ninguna todavía: pon una emisora una vez o elige una abajo",
+ "myr.last": "La última que sonó aquí",
+ "myr.last.none": "Ninguna todavía",
+ "myr.forget": "Olvidar la última que sonó",
+ "myr.forget.done": "Olvidada.",
+ "myr.settings": "Ajustes",
+ "myr.choice": "\"Pon la radio\" pone",
+ "myr.choice.last": "La última emisora que sonó aquí",
+ "myr.choice.station": "Siempre la emisora de abajo",
+ "myr.station": "Emisora",
+ "myr.station.hint": "Un nombre (p. ej. Radio Nacional), que se busca, o la dirección de un stream. También se usa antes de que haya sonado nada."
+}
