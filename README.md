@@ -3,8 +3,6 @@
 **"Play the radio"** – with no station named – plays your radio: the station played last on this
 device, or the one you chose. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
-> **Alpha** – it works, and may still change.
-
 A radio catalog can't answer "play the radio": it looks for a station called "radio". My radio
 answers exactly that, and nothing else. Name a station ("play DR P1") and the radio catalogs play it
 as before – and that is the one "play the radio" plays next time.
@@ -54,6 +52,9 @@ the device's data folder (`my-radio/state.json`). A station the house lent
 ([ovos-media-provider-peer](https://github.com/emkay-voice/ovos-media-provider-peer)) is played
 from an address of the house's that lasts only a while, so it is found again by name. Nothing leaves
 the device but those look-ups at radio-browser.info.
+
+In a browser (Emkay), where there is no messagebus to connect to, the host gives it its bus with
+`ovos_media_provider_my_radio.attach(bus)`.
 
 The bus messages are in [docs/bus.yaml](https://github.com/emkay-voice/ovos-media-provider-my-radio/blob/main/docs/bus.yaml).
 

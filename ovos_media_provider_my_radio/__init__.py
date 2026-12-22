@@ -53,10 +53,20 @@ _bus = None
 _bus_lock = threading.Lock()
 
 
+#: the providers made in this process, to hear the bus once one is attached
+_providers: list = []
+
+
 def attach(bus) -> None:
-    """The bus to use in this process (a test, or a host that has one at hand)."""
+    """The bus to use in this process: a host that has one at hand (Emkay in
+    a browser, which has no messagebus to connect to and no threads), or a
+    test. Providers made before it start listening on it now."""
     global _bus
-    _bus = bus
+    with _bus_lock:
+        _bus = bus
+        waiting = [p for p in _providers if not p.listening]
+    for p in waiting:
+        p.listen_on(bus)
 
 
 def get_bus():
@@ -170,8 +180,19 @@ class MyRadioProvider(MediaProvider):
         self.lock = threading.Lock()
         self.path = state_file()
         self.state = self._load()
-        if listen:
+        self.listening = False
+        if not listen:
+            return
+        with _bus_lock:
+            _providers.append(self)
+            attached = _bus
+        if attached is not None:
+            self.listen_on(attached)
+            return
+        try:     # its own client of the messagebus, without holding up OCP's start
             threading.Thread(target=self._listen, daemon=True).start()
+        except RuntimeError:     # no threads (a browser): heard once a bus is attached
+            pass
 
     # --- what is kept -------------------------------------------------------
 
@@ -286,8 +307,12 @@ class MyRadioProvider(MediaProvider):
 
     def _listen(self) -> None:
         bus = get_bus()
-        if bus is None:
-            return
+        if bus is not None and not self.listening:
+            self.listen_on(bus)
+
+    def listen_on(self, bus) -> None:
+        """Hear what is played, and the control panel's page."""
+        self.listening = True
 
         def played(m):
             self.remember((m.data or {}).get("media") or {})
