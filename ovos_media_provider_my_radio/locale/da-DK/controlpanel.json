@@ -1,0 +1,17 @@
+{
+ "myr.title": "Min radio",
+ "myr.heading": "Når du bare siger \"spil radio\"",
+ "myr.intro": "Siger du \"spil radio\" uden at nævne en station, spiller den din radio: den station, der sidst blev spillet her, eller den du vælger nedenfor. Nævner du en station (\"spil DR P1\"), spiller den den.",
+ "myr.plays": "\"Spil radio\" spiller",
+ "myr.plays.none": "Ingen endnu – spil en station én gang, eller vælg en nedenfor",
+ "myr.last": "Sidst spillet her",
+ "myr.last.none": "Ingen endnu",
+ "myr.forget": "Glem den sidst spillede",
+ "myr.forget.done": "Glemt.",
+ "myr.settings": "Indstillinger",
+ "myr.choice": "\"Spil radio\" spiller",
+ "myr.choice.last": "Den station, der sidst blev spillet her",
+ "myr.choice.station": "Altid stationen nedenfor",
+ "myr.station": "Station",
+ "myr.station.hint": "Et navn (fx DR P1), som slås op, eller en adresse på en stream. Bruges også, før der er spillet noget."
+}

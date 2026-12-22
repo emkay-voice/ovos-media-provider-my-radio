@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-media-provider-my-radio"
+version = "0.1.0a1"
+description = "OpenVoiceOS media provider: \"play the radio\" with no station named plays your radio – the station played last on the device, or the one chosen in the control panel"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "media-provider", "ocp", "radio", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Players",
+]
+dependencies = [
+    "ovos-plugin-manager>=2.8.0a1",
+    "ovos-bus-client>=0.0.8",
+    "ovos-config>=0.0.12",
+    "ovos-utils>=0.0.38",
+    "mediavocab>=1.0.0",
+    "pyradios>=2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-media-provider-my-radio"
+Issues = "https://github.com/emkay-voice/ovos-media-provider-my-radio/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+
+[project.entry-points."opm.media.provider"]
+my-radio = "ovos_media_provider_my_radio:MyRadioProvider"
+
+[tool.setuptools]
+packages = ["ovos_media_provider_my_radio"]
+
+[tool.setuptools.package-data]
+ovos_media_provider_my_radio = ["locale/**/*", "*.json", "*.svg"]

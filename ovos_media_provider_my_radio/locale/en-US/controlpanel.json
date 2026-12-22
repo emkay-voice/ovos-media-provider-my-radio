@@ -1,0 +1,17 @@
+{
+ "myr.title": "My radio",
+ "myr.heading": "When you just say \"play the radio\"",
+ "myr.intro": "Say \"play the radio\" without naming a station, and it plays your radio: the station played here last, or the one you choose below. Name a station (\"play BBC Radio 1\") and it plays that one.",
+ "myr.plays": "\"Play the radio\" plays",
+ "myr.plays.none": "None yet – play a station once, or choose one below",
+ "myr.last": "Played here last",
+ "myr.last.none": "None yet",
+ "myr.forget": "Forget the last one played",
+ "myr.forget.done": "Forgotten.",
+ "myr.settings": "Settings",
+ "myr.choice": "\"Play the radio\" plays",
+ "myr.choice.last": "The station played here last",
+ "myr.choice.station": "Always the station below",
+ "myr.station": "Station",
+ "myr.station.hint": "A name (e.g. BBC Radio 1), looked up, or the address of a stream. Also used before anything has been played."
+}

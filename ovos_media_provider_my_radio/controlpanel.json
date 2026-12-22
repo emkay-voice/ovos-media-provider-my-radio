@@ -1,0 +1,46 @@
+{
+ "controlpanel": 1,
+ "id": "my-radio",
+ "title": "myr.title",
+ "heading": "myr.heading",
+ "group": "music",
+ "order": 15,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.my_radio.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "myr.intro"
+  },
+  {
+   "type": "status",
+   "query": "ovos.my_radio.status",
+   "refresh": 15,
+   "rows": [
+    {"label": "myr.plays", "value": "{plays}", "empty": "myr.plays.none"},
+    {"label": "myr.last", "value": "{last}", "empty": "myr.last.none"}
+   ],
+   "actions": [
+    {"label": "myr.forget", "send": "ovos.my_radio.forget", "when": "last",
+     "privileged": false, "done": "myr.forget.done"}
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "myr.settings",
+   "save": {"config": "media_providers.my-radio"},
+   "fields": [
+    {"name": "choice", "label": "myr.choice", "type": "select", "default": "last",
+     "options": [
+      {"value": "last", "label": "myr.choice.last"},
+      {"value": "station", "label": "myr.choice.station"}
+     ]},
+    {"name": "station", "label": "myr.station", "type": "text", "max_length": 300,
+     "hint": "myr.station.hint"}
+   ]
+  },
+  {
+   "type": "provider"
+  }
+ ]
+}
