@@ -1,0 +1,17 @@
+{
+ "myr.title": "Ma radio",
+ "myr.heading": "Quand tu dis simplement \"mets la radio\"",
+ "myr.intro": "Dis \"mets la radio\" sans nommer de station, et elle joue ta radio : la dernière station jouée ici, ou celle que tu choisis ci-dessous. Nomme une station (\"mets France Inter\") et elle joue celle-là.",
+ "myr.plays": "\"Mets la radio\" joue",
+ "myr.plays.none": "Aucune pour l'instant – joue une station une fois, ou choisis-en une ci-dessous",
+ "myr.last": "Dernière jouée ici",
+ "myr.last.none": "Aucune pour l'instant",
+ "myr.forget": "Oublier la dernière jouée",
+ "myr.forget.done": "Oubliée.",
+ "myr.settings": "Réglages",
+ "myr.choice": "\"Mets la radio\" joue",
+ "myr.choice.last": "La dernière station jouée ici",
+ "myr.choice.station": "Toujours la station ci-dessous",
+ "myr.station": "Station",
+ "myr.station.hint": "Un nom (par ex. France Inter), recherché, ou l'adresse d'un flux. Utilisé aussi avant que quoi que ce soit ait été joué."
+}

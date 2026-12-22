@@ -102,3 +102,27 @@ def test_status(tmp_path, monkeypatch):
     p.remember(P1)
     s = p.status()
     assert s["last"] == "DR P1" and s["plays"] == "DR P1" and s["choice"] == "last"
+
+
+LANGUAGES = ["ca-ES", "da-DK", "de-DE", "en-US", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT",
+             "nb-NO", "nl-NL", "pt-BR", "pt-PT", "sv-SE"]
+
+
+def test_every_language_has_every_text():
+    import json, re
+    loc = mr.LOCALE
+    en = json.loads((loc / "en-US" / "controlpanel.json").read_text(encoding="utf-8"))
+    used = set(re.findall(r'"(myr\.[\w.]+)"', (loc.parent / "controlpanel.json").read_text()))
+    assert used <= set(en)
+    for lang in LANGUAGES:
+        texts = json.loads((loc / lang / "controlpanel.json").read_text(encoding="utf-8"))
+        assert set(texts) == set(en), lang
+        for k, v in en.items():
+            assert set(re.findall(r"\{\w+\}", texts[k])) == set(re.findall(r"\{\w+\}", v)), (lang, k)
+        assert (loc / lang / "radio.voc").is_file(), lang
+
+
+def test_each_language_says_radio():
+    for lang, said in [("de-DE", "das Radio"), ("fr-FR", "la radio"), ("sv-SE", "radion"),
+                       ("nb-NO", "radioen"), ("eu-ES", "irratia"), ("pt-BR", "o rádio")]:
+        assert mr.is_just_radio(q(said), lang), lang

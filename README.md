@@ -1,19 +1,31 @@
-# My radio
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-media-provider-my-radio/main/icon.png' card_color='#5D8233' width='50' height='50' style='vertical-align:bottom'/> My radio
 
-An OpenVoiceOS media provider for one sentence: **"play the radio"** – with no station named.
+**"Play the radio"** – with no station named – plays your radio: the station played last on this
+device, or the one you chose. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
-A radio catalog can't answer it: it looks for a station called "radio". My radio answers exactly
-that, and nothing else:
+> **Alpha** – it works, and may still change.
 
-- **the station played last on this device**, or
-- **the station you chose** in the control panel (*Music → My radio*), always.
+A radio catalog can't answer "play the radio": it looks for a station called "radio". My radio
+answers exactly that, and nothing else. Name a station ("play DR P1") and the radio catalogs play it
+as before – and that is the one "play the radio" plays next time.
 
-Name a station ("play DR P1") and the radio catalogs play it as before – and that is the one
-"play the radio" plays next time.
+## Examples
+
+- "Play the radio"
+- "Spil radio"
+- "Put some radio on"
 
 ## Settings
 
-In the control panel, or in `mycroft.conf`:
+In the control panel, under *Music → My radio*:
+
+- **"Play the radio" plays** – the station played here last (the chosen one until something has been
+  played), or always the station you choose.
+- **Station** – a name, looked up once a day at [radio-browser.info](https://www.radio-browser.info)
+  (the most played match), or the address of a stream.
+- **Forget the last one played.**
+
+Or in `mycroft.conf`:
 
 ```json
 "media_providers": {
@@ -24,24 +36,39 @@ In the control panel, or in `mycroft.conf`:
 }
 ```
 
-- `choice`: `last` (the station played last here; the chosen one until something has been played)
-  or `station` (always the chosen one).
-- `station`: a name, looked up once a day at [radio-browser.info](https://www.radio-browser.info)
-  (the most played match), or the address of a stream.
+## Languages
 
-## What it keeps
+ca-ES, da-DK, de-DE, en-US, es-ES, eu-ES, fr-FR, gl-ES, it-IT, nb-NO, nl-NL, pt-BR, pt-PT, sv-SE –
+the control-panel page and the words for "the radio" (`locale/<lang>/radio.voc`). Swedish and
+Norwegian are machine translated; corrections are welcome through
+[OVOS Localize](https://openvoiceos.github.io/ovos-localize/).
+
+## How it works
+
+A media provider (`opm.media.provider` "my-radio") for OpenVoiceOS' OCP pipeline. It answers only
+when the search is "the radio" in one of its languages, or a radio search with nothing named, and
+then with one station, above every catalog's own score.
 
 What was played last is heard on the bus (`ovos.common_play.play` with a radio station) and kept in
-the device's data folder (`my-radio/state.json`). Nothing leaves the device but the look-up of a
-station chosen by name.
+the device's data folder (`my-radio/state.json`). A station the house lent
+([ovos-media-provider-peer](https://github.com/emkay-voice/ovos-media-provider-peer)) is played
+from an address of the house's that lasts only a while, so it is found again by name. Nothing leaves
+the device but those look-ups at radio-browser.info.
 
-The words for "the radio" are in `locale/<lang>/radio.voc` – Danish and English for now.
+The bus messages are in [docs/bus.yaml](https://github.com/emkay-voice/ovos-media-provider-my-radio/blob/main/docs/bus.yaml).
 
-## Bus
+## Category
 
-| Message | Answer |
-|---|---|
-| `ovos.my_radio.status` | `{choice, station, last, chosen, plays}` – for the control panel |
-| `ovos.my_radio.forget` | forgets the last one played |
+**Music**
 
-Part of [Emkay](https://github.com/emkay-voice/emkay).
+## Tags
+
+#radio #music #ocp
+
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-media-provider-my-radio/issues).
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.

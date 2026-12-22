@@ -1,0 +1,17 @@
+{
+ "myr.title": "Min radio",
+ "myr.heading": "När du bara säger \"spela radio\"",
+ "myr.intro": "Säger du \"spela radio\" utan att nämna en station spelar den din radio: stationen som spelades här senast, eller den du väljer nedan. Nämner du en station (\"spela P1\") spelar den den.",
+ "myr.plays": "\"Spela radio\" spelar",
+ "myr.plays.none": "Ingen än – spela en station en gång, eller välj en nedan",
+ "myr.last": "Spelades här senast",
+ "myr.last.none": "Ingen än",
+ "myr.forget": "Glöm den senast spelade",
+ "myr.forget.done": "Glömt.",
+ "myr.settings": "Inställningar",
+ "myr.choice": "\"Spela radio\" spelar",
+ "myr.choice.last": "Stationen som spelades här senast",
+ "myr.choice.station": "Alltid stationen nedan",
+ "myr.station": "Station",
+ "myr.station.hint": "Ett namn (t.ex. P1) som slås upp, eller adressen till en ström. Används också innan något har spelats."
+}

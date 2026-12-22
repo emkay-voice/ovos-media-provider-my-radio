@@ -1,0 +1,17 @@
+{
+ "myr.title": "La meva ràdio",
+ "myr.heading": "Quan només dius \"posa la ràdio\"",
+ "myr.intro": "Si dius \"posa la ràdio\" sense anomenar cap emissora, posa la teva ràdio: l'última emissora que ha sonat aquí, o la que triïs a sota. Si anomenes una emissora (\"posa Catalunya Ràdio\"), posa aquesta.",
+ "myr.plays": "\"Posa la ràdio\" posa",
+ "myr.plays.none": "Cap encara: posa una emissora una vegada o tria'n una a sota",
+ "myr.last": "L'última que ha sonat aquí",
+ "myr.last.none": "Cap encara",
+ "myr.forget": "Oblida l'última que ha sonat",
+ "myr.forget.done": "Oblidada.",
+ "myr.settings": "Configuració",
+ "myr.choice": "\"Posa la ràdio\" posa",
+ "myr.choice.last": "L'última emissora que ha sonat aquí",
+ "myr.choice.station": "Sempre l'emissora de sota",
+ "myr.station": "Emissora",
+ "myr.station.hint": "Un nom (p. ex. Catalunya Ràdio), que es busca, o l'adreça d'un flux. També es fa servir abans que hagi sonat res."
+}

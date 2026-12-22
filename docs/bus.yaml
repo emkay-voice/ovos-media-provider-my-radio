@@ -1,0 +1,24 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.my_radio.status.response:
+    when: the control panel asked how My radio stands
+    data: "{choice, station, last, chosen, plays}"
+  ovos.my_radio.forget.response:
+    when: the last station played has been forgotten
+    data: "{ok}"
+
+listens:
+  ovos.common_play.play:
+    does: remembers a radio station played on this device – the one "play the radio" plays next
+    data:
+      media: "the OCP result being played: uri, title, skill_id, media_type, length"
+  ovos.my_radio.status:
+    does: answers the control panel's page – what "play the radio" plays now, and what was played last
+    reply: "{choice, station, last, chosen, plays}"
+    group: read
+  ovos.my_radio.forget:
+    does: forgets the station played last on this device
+    reply: "{ok}"
+    group: control

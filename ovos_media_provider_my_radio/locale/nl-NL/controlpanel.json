@@ -1,0 +1,17 @@
+{
+ "myr.title": "Mijn radio",
+ "myr.heading": "Als je gewoon \"speel radio\" zegt",
+ "myr.intro": "Zeg je \"speel radio\" zonder een zender te noemen, dan speelt hij jouw radio: de zender die hier het laatst speelde, of die je hieronder kiest. Noem je een zender (\"speel NPO Radio 1\"), dan speelt hij die.",
+ "myr.plays": "\"Speel radio\" speelt",
+ "myr.plays.none": "Nog geen – speel één keer een zender, of kies er hieronder een",
+ "myr.last": "Hier het laatst gespeeld",
+ "myr.last.none": "Nog geen",
+ "myr.forget": "Vergeet de laatst gespeelde",
+ "myr.forget.done": "Vergeten.",
+ "myr.settings": "Instellingen",
+ "myr.choice": "\"Speel radio\" speelt",
+ "myr.choice.last": "De zender die hier het laatst speelde",
+ "myr.choice.station": "Altijd de zender hieronder",
+ "myr.station": "Zender",
+ "myr.station.hint": "Een naam (bijv. NPO Radio 1), die wordt opgezocht, of het adres van een stream. Ook gebruikt voordat er iets is gespeeld."
+}

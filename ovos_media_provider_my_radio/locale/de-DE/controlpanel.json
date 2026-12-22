@@ -1,0 +1,17 @@
+{
+ "myr.title": "Mein Radio",
+ "myr.heading": "Wenn du einfach \"spiel Radio\" sagst",
+ "myr.intro": "Sagst du \"spiel Radio\", ohne einen Sender zu nennen, spielt es dein Radio: den Sender, der hier zuletzt lief, oder den, den du unten wählst. Nennst du einen Sender (\"spiel WDR 2\"), spielt es diesen.",
+ "myr.plays": "\"Spiel Radio\" spielt",
+ "myr.plays.none": "Noch keiner – spiel einmal einen Sender oder wähle unten einen",
+ "myr.last": "Hier zuletzt gespielt",
+ "myr.last.none": "Noch keiner",
+ "myr.forget": "Den zuletzt gespielten vergessen",
+ "myr.forget.done": "Vergessen.",
+ "myr.settings": "Einstellungen",
+ "myr.choice": "\"Spiel Radio\" spielt",
+ "myr.choice.last": "Den Sender, der hier zuletzt lief",
+ "myr.choice.station": "Immer den Sender unten",
+ "myr.station": "Sender",
+ "myr.station.hint": "Ein Name (z. B. WDR 2), der nachgeschlagen wird, oder die Adresse eines Streams. Wird auch verwendet, bevor etwas gespielt wurde."
+}

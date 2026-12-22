@@ -1,0 +1,17 @@
+{
+ "myr.title": "Nire irratia",
+ "myr.heading": "\"Jarri irratia\" besterik esaten duzunean",
+ "myr.intro": "\"Jarri irratia\" esaten baduzu irrati-katerik aipatu gabe, zure irratia jartzen du: hemen azken aldiz entzundako irrati-katea, edo behean aukeratzen duzuna. Irrati-kate bat aipatzen baduzu (\"jarri Euskadi Irratia\"), hori jartzen du.",
+ "myr.plays": "\"Jarri irratia\"-k jartzen du",
+ "myr.plays.none": "Bat ere ez oraindik: jarri irrati-kate bat behin, edo aukeratu bat behean",
+ "myr.last": "Hemen azken aldiz entzuna",
+ "myr.last.none": "Bat ere ez oraindik",
+ "myr.forget": "Ahaztu azken aldiz entzundakoa",
+ "myr.forget.done": "Ahaztuta.",
+ "myr.settings": "Ezarpenak",
+ "myr.choice": "\"Jarri irratia\"-k jartzen du",
+ "myr.choice.last": "Hemen azken aldiz entzundako irrati-katea",
+ "myr.choice.station": "Beti beheko irrati-katea",
+ "myr.station": "Irrati-katea",
+ "myr.station.hint": "Izen bat (adib. Euskadi Irratia), bilatu egiten dena, edo jario baten helbidea. Ezer entzun aurretik ere erabiltzen da."
+}
