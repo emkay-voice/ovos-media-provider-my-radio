@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-media-provider-my-radio"
-version = "0.1.0a1"
+version = "0.1.0"
 description = "\"Play the radio\" with no station named plays your radio – the last one played here, or the one you choose. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}

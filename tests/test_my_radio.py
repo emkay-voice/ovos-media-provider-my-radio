@@ -126,3 +126,40 @@ def test_each_language_says_radio():
     for lang, said in [("de-DE", "das Radio"), ("fr-FR", "la radio"), ("sv-SE", "radion"),
                        ("nb-NO", "radioen"), ("eu-ES", "irratia"), ("pt-BR", "o rádio")]:
         assert mr.is_just_radio(q(said), lang), lang
+
+
+class FakeBus:
+    def __init__(self):
+        self.handlers, self.sent = {}, []
+
+    def on(self, t, fn):
+        self.handlers.setdefault(t, []).append(fn)
+
+    def emit(self, m):
+        self.sent.append(m)
+
+    def send(self, t, data):
+        from ovos_bus_client.message import Message
+        for fn in self.handlers.get(t, []):
+            fn(Message(t, data))
+
+
+def test_a_bus_attached_later_is_heard(tmp_path, monkeypatch):
+    # a browser: no threads, the host attaches its bus after OCP made the provider
+    monkeypatch.setattr(mr, "_bus", None)
+    monkeypatch.setattr(mr, "_providers", [])
+    monkeypatch.setattr(mr.threading.Thread, "start", lambda self: (_ for _ in ()).throw(RuntimeError()))
+    monkeypatch.setattr(mr, "state_file", lambda: tmp_path / "state.json")
+    monkeypatch.setattr(mr, "settings", lambda: {})
+    p = mr.MyRadioProvider()
+    assert not p.listening
+    bus = FakeBus()
+    mr.attach(bus)
+    assert p.listening
+    bus.send("ovos.common_play.play", {"media": P1})
+    assert p.search(q("radio"), "da-DK")[0].uri == P1["uri"]
+    bus.send("ovos.my_radio.status", {})
+    assert bus.sent[-1].data["last"] == "DR P1"
+    # made after: heard at once
+    p2 = mr.MyRadioProvider()
+    assert p2.listening
