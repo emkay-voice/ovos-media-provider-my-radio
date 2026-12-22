@@ -46,6 +46,8 @@ RADIO_CATALOGS = frozenset({NAME, "pyradios", "radio-browser", "tunein"})
 LOCALE = Path(__file__).parent / "locale"
 #: above every catalog's own score, since it answers only "play the radio"
 CONFIDENCE = 1.0
+#: "play DR P1 radio": the station named, found by its name without "radio"
+NAMED_CONFIDENCE = 0.9
 #: a station chosen by name is looked up again after a day
 RESOLVE_SECONDS = 24 * 3600
 
@@ -139,6 +141,23 @@ def is_just_radio(signals: Signals, lang: str) -> bool:
     return title in generic_words(lang)
 
 
+def named_station(signals: Signals, lang: str) -> str:
+    """"play DR P1 radio", "spil radio DR P1" – a station named with the word
+    radio: the name without it (a radio catalog finds no "DR P1 radio"), or ""."""
+    medium = getattr(signals, "medium", None)
+    if medium not in (None, MediaType.RADIO):
+        return ""
+    title = _norm(signals.title or "")
+    words = sorted(generic_words(lang), key=len, reverse=True)
+    for w in words:
+        padded = f" {title} "
+        if f" {w} " in padded:
+            rest = " ".join(padded.replace(f" {w} ", " ", 1).split())
+            if rest and rest not in words:
+                return rest
+    return ""
+
+
 def is_station(media: dict) -> bool:
     """Whether what OCP plays is a radio station. OCP stamps a result with the
     media type of the question, not of the result – "play DR P1" is asked as
@@ -160,14 +179,14 @@ def is_station(media: dict) -> bool:
     return source == "peer" and live and kind in (OCP_GENERIC, OCP_RADIO)
 
 
-def station_release(station: dict) -> Optional[Release]:
+def station_release(station: dict, confidence: float = CONFIDENCE) -> Optional[Release]:
     uri = (station.get("uri") or "").strip()
     title = (station.get("title") or "").strip()
     if not uri or not title:
         return None
     return Release(work=Work(title=title, media_type=MediaType.RADIO),
                    uri=uri, image=(station.get("image") or "").strip(),
-                   platform=NAME, match_confidence=CONFIDENCE)
+                   platform=NAME, match_confidence=confidence)
 
 
 class MyRadioProvider(MediaProvider):
@@ -288,7 +307,10 @@ class MyRadioProvider(MediaProvider):
         if supported_playback_types and "audio" not in supported_playback_types:
             return []
         if not is_just_radio(signals, lang):
-            return []
+            name = named_station(signals, lang)
+            st = self.resolved("named", name) if name else None
+            rel = station_release(st, NAMED_CONFIDENCE) if st else None
+            return [rel] if rel else []
         st = self.station()
         rel = station_release(st) if st else None
         return [rel] if rel else []

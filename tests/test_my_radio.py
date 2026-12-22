@@ -163,3 +163,17 @@ def test_a_bus_attached_later_is_heard(tmp_path, monkeypatch):
     # made after: heard at once
     p2 = mr.MyRadioProvider()
     assert p2.listening
+
+
+def test_a_station_named_with_the_word_radio(tmp_path, monkeypatch):
+    assert mr.named_station(q("dr p1 radio"), "da-DK") == "dr p1"
+    assert mr.named_station(q("radio dr p1"), "da-DK") == "dr p1"
+    assert mr.named_station(q("radio"), "da-DK") == ""
+    assert mr.named_station(q("kim larsen"), "da-DK") == ""
+    asked = []
+    p = provider(tmp_path, monkeypatch)
+    monkeypatch.setattr(mr.MyRadioProvider, "look_up",
+                        staticmethod(lambda name: asked.append(name) or dict(P1)))
+    found = p.search(q("DR P1 radio"), "da-DK")
+    assert asked == ["dr p1"] and found[0].uri == P1["uri"]
+    assert found[0].match_confidence == mr.NAMED_CONFIDENCE
