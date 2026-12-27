@@ -23,16 +23,32 @@ In the control panel, under *Music → My radio*:
   (the most played match), or the address of a stream.
 - **Forget the last one played.**
 
-Or in `mycroft.conf`:
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `media_providers` → `my-radio`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `choice` | `"last"` | What "play the radio" plays: `"last"`, the station played here last, or `"station"`, always the one you choose |
+| `station` | `""` | A name, looked up once a day at [radio-browser.info](https://www.radio-browser.info), or the address of a stream |
+| `station_title` | `""` | What to call it, when `station` is an address |
+| `enabled` | `true` | The provider itself. `false` turns it off |
+
+For example, always DR P1:
 
 ```json
-"media_providers": {
-  "my-radio": {
-    "choice": "last",
-    "station": "DR P1"
+{
+  "media_providers": {
+    "my-radio": {
+      "choice": "station",
+      "station": "DR P1"
+    }
   }
 }
 ```
+
+If `mycroft.conf` already has a `media_providers` part, put the plugin's part inside it. Restart
+OpenVoiceOS afterwards.
 
 ## Languages
 
