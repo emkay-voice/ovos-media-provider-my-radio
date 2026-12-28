@@ -67,7 +67,7 @@ What was played last is heard on the bus (`ovos.common_play.play` with a radio s
 the device's data folder (`my-radio/state.json`). A station the house lent
 ([ovos-media-provider-peer](https://github.com/emkay-voice/ovos-media-provider-peer)) is played
 from an address of the house's that lasts only a while, so it is found again by name. One found by
-[ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) is remembered too (from 0.1.2). A
+[ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio) is remembered too (from 0.1.2). A
 station played in another room is remembered as the station, not the room. Nothing leaves
 the device but those look-ups at radio-browser.info.
 

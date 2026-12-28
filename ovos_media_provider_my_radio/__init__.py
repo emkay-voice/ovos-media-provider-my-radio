@@ -42,7 +42,7 @@ NAME = "my-radio"
 BUS = "ovos.my_radio."
 #: OCP's legacy media types (ovos_utils.ocp.MediaType): GENERIC, RADIO
 OCP_GENERIC, OCP_RADIO = 0, 7
-#: providers whose every result is a radio station ("radio" is ovos-skill-radio's)
+#: providers whose every result is a radio station ("radio" is ovos-media-provider-radio's)
 RADIO_CATALOGS = frozenset({NAME, "radio", "pyradios", "radio-browser", "tunein"})
 LOCALE = Path(__file__).parent / "locale"
 #: above every catalog's own score, since it answers only "play the radio"
@@ -182,7 +182,7 @@ def is_station(media: dict) -> bool:
 
 def address(uri: str) -> str:
     """The station's own address. One played in another room of the house has
-    the room in it (ovos-media-provider-peer's and ovos-skill-radio's), and
+    the room in it (ovos-media-provider-peer's and ovos-media-provider-radio's), and
     "play the radio" is about the station, not about that room."""
     if uri.startswith("house-room"):
         try:
