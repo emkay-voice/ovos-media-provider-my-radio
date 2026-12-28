@@ -177,3 +177,17 @@ def test_a_station_named_with_the_word_radio(tmp_path, monkeypatch):
     found = p.search(q("DR P1 radio"), "da-DK")
     assert asked == ["dr p1"] and found[0].uri == P1["uri"]
     assert found[0].match_confidence == mr.NAMED_CONFIDENCE
+
+
+def test_a_station_of_the_radio_skill(tmp_path, monkeypatch):
+    """ovos-skill-radio's, played here or in another room: the station is remembered, not the room."""
+    import json
+    from urllib.parse import quote
+    p = provider(tmp_path, monkeypatch)
+    there = "house-room////:" + quote(json.dumps({"room": "stuen", "uri": P1["uri"], "title": "P1"}), safe="")
+    for uri in (P1["uri"], there, P1["uri"] + "#radio=dr/p1@stuen"):
+        p.state = {}
+        assert p.remember({"uri": uri, "title": "P1", "media_type": 0, "skill_id": "radio"})
+        assert p.last()["uri"] == P1["uri"]
+    assert not p.remember({"uri": "house-room////:x", "title": "P1", "skill_id": "radio"})
+    assert not p.remember({"uri": "https://e.org/rec.mp3", "title": "An episode", "skill_id": "radio-recordings", "media_type": 0})

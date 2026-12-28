@@ -32,6 +32,7 @@ import threading
 import time
 from pathlib import Path
 from typing import ClassVar, List, Optional, Set
+from urllib.parse import unquote
 
 from mediavocab import MediaType, Release, Signals, Work
 from ovos_plugin_manager.templates.media_provider import MediaProvider
@@ -41,8 +42,8 @@ NAME = "my-radio"
 BUS = "ovos.my_radio."
 #: OCP's legacy media types (ovos_utils.ocp.MediaType): GENERIC, RADIO
 OCP_GENERIC, OCP_RADIO = 0, 7
-#: providers whose every result is a radio station
-RADIO_CATALOGS = frozenset({NAME, "pyradios", "radio-browser", "tunein"})
+#: providers whose every result is a radio station ("radio" is ovos-skill-radio's)
+RADIO_CATALOGS = frozenset({NAME, "radio", "pyradios", "radio-browser", "tunein"})
 LOCALE = Path(__file__).parent / "locale"
 #: above every catalog's own score, since it answers only "play the radio"
 CONFIDENCE = 1.0
@@ -179,6 +180,18 @@ def is_station(media: dict) -> bool:
     return source == "peer" and live and kind in (OCP_GENERIC, OCP_RADIO)
 
 
+def address(uri: str) -> str:
+    """The station's own address. One played in another room of the house has
+    the room in it (ovos-media-provider-peer's and ovos-skill-radio's), and
+    "play the radio" is about the station, not about that room."""
+    if uri.startswith("house-room"):
+        try:
+            return json.loads(unquote(uri[len("house-room"):].lstrip("/").lstrip(":")))["uri"]
+        except (ValueError, KeyError, TypeError):
+            return ""
+    return uri.partition("#radio=")[0]
+
+
 def station_release(station: dict, confidence: float = CONFIDENCE) -> Optional[Release]:
     uri = (station.get("uri") or "").strip()
     title = (station.get("title") or "").strip()
@@ -232,7 +245,7 @@ class MyRadioProvider(MediaProvider):
         """A station was played here: the one "play the radio" plays next time."""
         if not isinstance(media, dict):
             return False
-        uri, title = media.get("uri") or "", media.get("title") or ""
+        uri, title = address(media.get("uri") or ""), media.get("title") or ""
         if not is_station(media) or not uri or not title:
             return False
         with self.lock:
